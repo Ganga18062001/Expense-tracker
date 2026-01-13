@@ -11,7 +11,7 @@ export default function AddIncomeModal({ setBalance, onClose }) {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit} className="modal">
       <input
         type="number"
         placeholder="Income Amount"
@@ -19,6 +19,7 @@ export default function AddIncomeModal({ setBalance, onClose }) {
         onChange={(e) => setAmount(e.target.value)}
         required
       />
+
       <button type="submit">Add Balance</button>
     </form>
   );

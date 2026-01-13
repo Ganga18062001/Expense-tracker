@@ -20,7 +20,7 @@ export default function AddExpenseModal({
       return;
     }
 
-    const newExpense = {
+    const expense = {
       id: Date.now(),
       title,
       price: Number(price),
@@ -28,10 +28,9 @@ export default function AddExpenseModal({
       date,
     };
 
-    setExpenses([...expenses, newExpense]);
+    setExpenses([...expenses, expense]);
     setBalance(balance - price);
 
-    // clear form
     setTitle("");
     setPrice("");
     setCategory("");
@@ -41,12 +40,12 @@ export default function AddExpenseModal({
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit} className="modal">
       <input name="title" value={title} onChange={(e) => setTitle(e.target.value)} required />
       <input name="price" type="number" value={price} onChange={(e) => setPrice(e.target.value)} required />
-      
+
       <select name="category" value={category} onChange={(e) => setCategory(e.target.value)} required>
-        <option value="">Select</option>
+        <option value="">Select Category</option>
         <option value="Food">Food</option>
         <option value="Entertainment">Entertainment</option>
         <option value="Travel">Travel</option>

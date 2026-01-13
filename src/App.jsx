@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
-import Wallet from "./components/Wallet";
+import BalanceCard from "./components/BalanceCard";
+import ExpenseCard from "./components/ExpenseCard";
 import ExpenseList from "./components/ExpenseList";
-import ExpenseCharts from "./components/ExpenseCharts";
+import Charts from "./components/Charts";
 
 export default function App() {
   const [balance, setBalance] = useState(5000);
   const [expenses, setExpenses] = useState([]);
 
-  // Load from localStorage
   useEffect(() => {
     const savedExpenses = JSON.parse(localStorage.getItem("expenses")) || [];
     const savedBalance = JSON.parse(localStorage.getItem("balance")) || 5000;
@@ -16,25 +16,23 @@ export default function App() {
     setBalance(savedBalance);
   }, []);
 
-  // Save to localStorage
   useEffect(() => {
     localStorage.setItem("expenses", JSON.stringify(expenses));
     localStorage.setItem("balance", JSON.stringify(balance));
   }, [expenses, balance]);
+
+  const totalExpenses = expenses.reduce((sum, e) => sum + e.price, 0);
 
   return (
     <div className="app">
       {/* ONLY ONE h1 */}
       <h1>Expense Tracker</h1>
 
-      <Wallet
-        balance={balance}
-        setBalance={setBalance}
-        expenses={expenses}
-        setExpenses={setExpenses}
-      />
-
-      <ExpenseCharts expenses={expenses} />
+      <div className="top-section">
+        <BalanceCard balance={balance} setBalance={setBalance} />
+        <ExpenseCard totalExpenses={totalExpenses} />
+        <Charts expenses={expenses} />
+      </div>
 
       <ExpenseList
         expenses={expenses}

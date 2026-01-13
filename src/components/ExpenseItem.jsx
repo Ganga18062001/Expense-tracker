@@ -11,12 +11,11 @@ export default function ExpenseItem({
   };
 
   return (
-    <div>
-      <p>{expense.title}</p>
-      <p>{expense.date}</p>
-      <p>₹{expense.price}</p>
-
-      <button onClick={handleDelete}>Delete</button>
+    <div className="expense-item">
+      <span>{expense.title}</span>
+      <span>{expense.date}</span>
+      <span>₹{expense.price}</span>
+      <button onClick={handleDelete}>X</button>
     </div>
   );
 }

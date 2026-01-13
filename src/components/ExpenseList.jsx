@@ -5,10 +5,10 @@ export default function ExpenseList({ expenses, setExpenses, balance, setBalance
     <div>
       <h2>Recent Transactions</h2>
 
-      {expenses.map((expense) => (
+      {expenses.map((e) => (
         <ExpenseItem
-          key={expense.id}
-          expense={expense}
+          key={e.id}
+          expense={e}
           expenses={expenses}
           setExpenses={setExpenses}
           balance={balance}
