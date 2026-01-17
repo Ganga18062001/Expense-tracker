@@ -30,7 +30,13 @@ export default function App() {
 
       <div className="top-section">
         <BalanceCard balance={balance} setBalance={setBalance} />
-        <ExpenseCard totalExpenses={totalExpenses} />
+        <ExpenseCard
+          totalExpenses={totalExpenses}
+          balance={balance}
+          setBalance={setBalance}
+          expenses={expenses}
+          setExpenses={setExpenses}
+        />
         <Charts expenses={expenses} />
       </div>
 
